@@ -12,3 +12,6 @@ data/
 
 # Ignore VS Code configuration folders
 .vscode/
+
+# Ignore Miscellaneous files
+*_misc.py
