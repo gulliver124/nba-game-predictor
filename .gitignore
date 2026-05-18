@@ -1,0 +1,14 @@
+# Ignore python cache files
+__pycache__/
+*.pyc
+
+# Ignore virtual environments
+venv/
+.venv/
+
+# Ignore data files 
+data/
+*.csv
+
+# Ignore VS Code configuration folders
+.vscode/
