@@ -1,7 +1,15 @@
 import pandas as pd
+import os
+
+# Setup absolute paths
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+DATA_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, "..", "data"))
+
+# Load raw data safely
+raw_data_path = os.path.join(DATA_DIR, "nba_raw_data.csv")
 
 def process_pro():
-    df = pd.read_csv("../data/nba_raw_data.csv")
+    df = pd.read_csv(raw_data_path)
     df['WON'] = df['WL'].apply(lambda x: 1 if x == 'W' else 0)
     df['GAME_DATE'] = pd.to_datetime(df['GAME_DATE'])
     
@@ -24,7 +32,8 @@ def process_pro():
     for col in stat_cols:
         merged[f'{col}_DIFF'] = merged[f'{col}_ROLLING_HOME'] - merged[f'{col}_ROLLING_AWAY']
 
-    merged.to_csv("nba_features_diff.csv", index=False)
+    features_path = os.path.join(DATA_DIR, "nba_features.csv")
+    merged.to_csv(features_path, index=False)
     print("Pro Features Created!")
 if __name__ == "__main__":
     process_pro()

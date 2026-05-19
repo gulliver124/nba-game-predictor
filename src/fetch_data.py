@@ -1,6 +1,13 @@
 import pandas as pd
 from nba_api.stats.endpoints import leaguegamefinder
 import time
+import os
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+DATA_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, "..", "data"))
+
+# Create the data folder if it doesn't exist yet
+os.makedirs(DATA_DIR, exist_ok=True)
 
 # List of seasons to pull
 seasons = [f"{year}-{str(year+1)[2:]}" for year in range(2015, 2025)]
@@ -18,8 +25,10 @@ def fetch_and_save():
         time.sleep(1) # Sleep to avoid API blocks
 
     df_raw = pd.concat(all_games, ignore_index=True)
-    df_raw.to_csv("nba_raw_data.csv", index=False)
-    print("Done! raw_data.csv created.")
+    
+    csv_path = os.path.join(DATA_DIR, "nba_raw_data.csv")
+    df_raw.to_csv(csv_path, index=False)
+    print("Done! nba_raw_data.csv created.")
 
 if __name__ == "__main__":
     fetch_and_save()

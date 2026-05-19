@@ -1,8 +1,13 @@
+import os
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
 
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+DATA_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, "..", "data"))
+
 # 1. Load and Train on the full dataset for the best results
-df = pd.read_csv("data/nba_features.csv").dropna()
+features_path = os.path.join(DATA_DIR, "nba_features.csv")
+df = pd.read_csv(features_path)
 features = ['HOME_TEAM', 'PTS_ROLLING', 'FG_PCT_ROLLING', 'FT_PCT_ROLLING', 
             'FG3_PCT_ROLLING', 'AST_ROLLING', 'REB_ROLLING', 'TOV_ROLLING']
 

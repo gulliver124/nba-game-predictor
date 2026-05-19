@@ -4,39 +4,35 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score
 import seaborn as sns
 import matplotlib.pyplot as plt
+import os
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+DATA_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, "..", "data"))
 
 def train():
-    df = pd.read_csv("../data/nba_features.csv")
+    features_path = os.path.join(DATA_DIR, "nba_features.csv")
+    df = pd.read_csv(features_path)
     
-    # Define features
-    features = ['HOME_TEAM', 'PTS_ROLLING', 'FG_PCT_ROLLING', 'FT_PCT_ROLLING', 
-                'FG3_PCT_ROLLING', 'AST_ROLLING', 'REB_ROLLING', 'TOV_ROLLING']
+    # FIX 1: Use the differential features you engineered in process_data.py!
+    features = ['PTS_DIFF', 'FG_PCT_DIFF', 'FT_PCT_DIFF', 
+                'FG3_PCT_DIFF', 'AST_DIFF', 'REB_DIFF', 'TOV_DIFF']
     
-    # NEW: Drop any rows that have NaN in our specific feature columns
-    # This cleans up any leftover missing data from the API
-    df = df.dropna(subset=features + ['WON'])
+    # FIX 2: Your target variable is now 'WON_HOME' (Did the home team win?)
+    target = 'WON_HOME'
+    
+    # Drop any rows that have NaN in our specific feature columns
+    df = df.dropna(subset=features + [target])
     
     X = df[features]
-    y = df['WON']
+    y = df[target]
 
     # Split data
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
 
     # Initialize and Train Model
-    # We increase max_iter to 1000 to ensure the model converges
     model = LogisticRegression(max_iter=1000)
     model.fit(X_train, y_train)
     
-    importance = model.coef_[0]
-    feature_names = features
-    feature_importance = pd.DataFrame({'Feature': feature_names, 'Importance': importance})
-    feature_importance = feature_importance.sort_values(by='Importance', ascending=False)
-
-    plt.figure(figsize=(10, 6))
-    sns.barplot(x='Importance', y='Feature', hue='Feature', data=feature_importance, palette='magma', legend=False)
-    plt.title('NBA Win Predictors: What actually matters?')
-    plt.show()
-
     # Evaluate
     predictions = model.predict(X_test)
     accuracy = accuracy_score(y_test, predictions)
@@ -49,7 +45,8 @@ def train():
     importance = pd.DataFrame({'Feature': features, 'Importance': model.coef_[0]})
     importance = importance.sort_values('Importance', ascending=False)
     
-    sns.barplot(x='Importance', y='Feature', data=importance)
+    plt.figure(figsize=(10, 6))
+    sns.barplot(x='Importance', y='Feature', hue='Feature', data=importance, palette='magma', legend=False)
     plt.title("Predictors of Winning (Logistic Regression Coefficients)")
     plt.tight_layout()
     plt.show()
