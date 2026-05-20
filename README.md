@@ -2,7 +2,7 @@
 
 A machine learning project that predicts NBA game outcomes using 10 seasons of historical team performance data, rolling statistical trends, and engineered matchup features.
 
-The project builds a complete sports analytics pipeline — from raw NBA API ingestion to feature engineering, model training, exploratory analysis, and matchup prediction.
+The project builds a complete sports analytics pipeline from raw NBA API ingestion to feature engineering, model training, exploratory analysis, and matchup prediction.
 
 ---
 
